@@ -1,0 +1,18 @@
+
+-- Relaciones (FOREIGN KEYS)
+ALTER TABLE "Aeropuerto" ADD FOREIGN KEY("id_direccion") REFERENCES "Direccion"("id_direccion") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Linea_aerea" ADD FOREIGN KEY("id_aeropuerto") REFERENCES "Aeropuerto"("id_aeropuerto") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Mostrador" ADD FOREIGN KEY("id_linea_aerea") REFERENCES "Linea_aerea"("id_linea_aerea") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Mostrador" ADD FOREIGN KEY("id_tipo_mostrador") REFERENCES "Tipo_Mostrador"("id_tipo_mostrador") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Pista" ADD FOREIGN KEY("id_aeropuerto") REFERENCES "Aeropuerto"("id_aeropuerto") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "avion_pista" ADD FOREIGN KEY("id_pista") REFERENCES "Pista"("id_pista") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "avion_pista" ADD FOREIGN KEY("id_avion") REFERENCES "Avion"("id_avion") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Pista" ADD FOREIGN KEY("id_tipo_pista") REFERENCES "Tipo_pista"("id_tipo_pista") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Avion" ADD FOREIGN KEY("id_linea_aerea") REFERENCES "Linea_aerea"("id_linea_aerea") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Vuelo" ADD FOREIGN KEY("id_avion") REFERENCES "Avion"("id_avion") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Tipo_vuelo" ADD FOREIGN KEY("id_vuelo") REFERENCES "Vuelo"("id_vuelo") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Ciudad_salida" ADD FOREIGN KEY("id_vuelo") REFERENCES "Vuelo"("id_vuelo") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Ciudad_destino" ADD FOREIGN KEY("id_vuelo") REFERENCES "Vuelo"("id_vuelo") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Reserva" ADD FOREIGN KEY("id_vuelo") REFERENCES "Vuelo"("id_vuelo") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Reserva" ADD FOREIGN KEY("id_pasajero") REFERENCES "Pasajero"("id_pasajero") ON UPDATE CASCADE ON DELETE CASCADE;
+ALTER TABLE "Avion" ADD FOREIGN KEY("id_tipo_avion") REFERENCES "Tipo_avion"("id_tipo_avion") ON UPDATE CASCADE ON DELETE CASCADE;
