@@ -1,0 +1,114 @@
+-- =====================================
+-- 3. Consultas de ejemplo
+-- =====================================
+
+-- 3.1 Seleccionar los Vuelos de la Linea Aerolineas Argentinas
+--     que despegaron en el mes de Marzo de 2011.
+INSERT INTO "Avion" (id_avion, id_tipo_avion, id_linea_aerea)  
+VALUES (11, 1, 11); -- Avión nuevo para Aerolineas Argentinas  
+
+INSERT INTO "Vuelo" (id_vuelo, id_avion)  
+VALUES (11, 11); -- Nuevo vuelo con el avión de Aerolineas Argentinas  
+
+INSERT INTO "Ciudad_salida" (id_ciudad_salida, ciudad_salida, id_vuelo, fecha_salida)  
+VALUES (11, 'Roma', 11, '2011-03-15'); -- Salida desde Roma el 15 de marzo de 2011  
+
+INSERT INTO "Ciudad_destino" (id_ciudad_destino, ciudad_destino, id_vuelo, fecha_llegada)  
+VALUES (11, 'Madrid', 11, '2011-03-15'); -- Llegada a Madrid el 15 de marzo de 2011  
+
+SELECT V.id_vuelo, L.nombre AS linea_aerea, C.ciudad_salida, C.fecha_salida 
+FROM "Linea_aerea" L 
+JOIN "Avion" A ON L.id_linea_aerea = A.id_linea_aerea 
+JOIN "Vuelo" V ON A.id_avion = V.id_avion 
+JOIN "Ciudad_salida" C ON V.id_vuelo = C.id_vuelo 
+WHERE L.nombre = 'Aerolineas Argentinas' 
+AND C.fecha_salida BETWEEN '2011-03-01' AND '2011-03-31';
+
+-- 3.2 Seleccionar las personas que volaron en Business a Madrid.
+INSERT INTO "Ciudad_destino" (id_ciudad_destino, ciudad_destino, id_vuelo, fecha_llegada) 
+VALUES (12, 'Madrid', 2, '2024-11-01'); -- Suponiendo que el vuelo 2 es hacia Madrid  
+
+SELECT P.nombre, P.documento 
+FROM "Pasajero" P 
+JOIN "Reserva" R ON P.id_pasajero = R.id_pasajero 
+JOIN "Vuelo" V ON R.id_vuelo = V.id_vuelo 
+JOIN "Ciudad_destino" CD ON V.id_vuelo = CD.id_vuelo 
+JOIN "Tipo_vuelo" TV ON V.id_vuelo = TV.id_vuelo 
+WHERE CD.ciudad_destino = 'Madrid' 
+AND TV.clase_vuelo = 'Ejecutiva';
+
+-- 3.3 Informar la reserva de “Hugo López” para el mes que viene.
+SELECT R.id_reserva, R.fecha, R.vencimiento, R.estado_enum, V.id_vuelo, P.nombre 
+FROM "Reserva" R 
+JOIN "Pasajero" P ON R.id_pasajero = P.id_pasajero 
+JOIN "Vuelo" V ON R.id_vuelo = V.id_vuelo 
+WHERE P.nombre = 'Hugo López' 
+AND R.fecha BETWEEN date_trunc('month', CURRENT_DATE + INTERVAL '1 month')  
+                AND date_trunc('month', CURRENT_DATE + INTERVAL '2 month') - INTERVAL '1 day';
+
+-- 3.4 Insertar en una tabla un registro completo
+-- (ejemplo de control previo y posterior con INSERT)
+-- Consulta previa
+SELECT * FROM "Pasajero" WHERE nombre = 'Hugo López';
+-- Inserción del nuevo registro
+INSERT INTO "Pasajero" (id_pasajero, nombre, documento)
+VALUES (11, 'Hugo López', 11223344);
+-- Consulta posterior
+SELECT * FROM "Pasajero" WHERE nombre = 'Hugo López';
+
+-- 3.5 Eliminar de una tabla un registro completo
+-- Consulta previa
+SELECT * FROM "Pasajero" WHERE nombre = 'Hugo López';
+-- Eliminación
+DELETE FROM "Pasajero" WHERE nombre = 'Hugo López';
+-- Consulta posterior
+SELECT * FROM "Pasajero" WHERE nombre = 'Hugo López';
+
+-- 3.6 Hacer una consulta que indexe en otro orden que no sea la clave primaria
+SELECT * FROM "Pasajero" 
+ORDER BY nombre ASC;
+
+-- 3.7 Hacer una consulta que agrupe datos e indique cantidad de registros
+--     que cumplen la agrupación de datos, ordenando en orden descendente.
+SELECT documento, COUNT(*) AS cantidad 
+FROM "Pasajero" 
+GROUP BY documento 
+ORDER BY cantidad DESC;
+
+-- 3.8 Utilizar Inner Join
+SELECT R.id_reserva, R.fecha, R.estado, V.id_vuelo 
+FROM "Reserva" R 
+INNER JOIN "Vuelo" V ON R.id_vuelo = V.id_vuelo 
+WHERE R.estado = 'Confirmada';
+
+-- 3.9 Utilizar Outer Join
+SELECT R.id_reserva, R.fecha, R.estado, V.id_vuelo 
+FROM "Reserva" R 
+LEFT OUTER JOIN "Vuelo" V ON R.id_vuelo = V.id_vuelo;
+
+-- 3.10 Aplicar optimización de consultas
+-- Crear índice
+CREATE INDEX idx_reserva_vuelo ON "Reserva" (id_vuelo); 
+
+-- Crear ENUM para estado
+CREATE TYPE estado_reserva AS ENUM ('Confirmada', 'Pendiente', 'Cancelada'); 
+ALTER TABLE "Reserva" ADD COLUMN estado_enum estado_reserva; 
+UPDATE "Reserva" SET estado_enum = estado::estado_reserva; 
+ALTER TABLE "Reserva" DROP COLUMN estado;
+
+-- Subconsulta ineficiente
+SELECT * FROM "Reserva" 
+WHERE id_pasajero = (SELECT id_pasajero FROM "Pasajero" WHERE nombre = 'Hugo López');
+
+-- Join más eficiente
+SELECT R.* 
+FROM "Reserva" R 
+JOIN "Pasajero" P ON R.id_pasajero = P.id_pasajero 
+WHERE P.nombre = 'Hugo López';
+
+-- Optimizar ORDER BY con un límite
+CREATE INDEX idx_vuelo_fecha_salida ON "Ciudad_salida" (fecha_salida); 
+
+SELECT * FROM "Ciudad_salida" 
+ORDER BY fecha_salida DESC 
+LIMIT 8;

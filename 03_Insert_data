@@ -1,0 +1,214 @@
+-- =====================================
+-- 2. Insert de datos de ejemplo
+-- =====================================
+
+-- Insert into Direccion
+INSERT INTO "Direccion" (id_direccion, calle, ciudad, codigo_postal) VALUES
+(1, 'Avenida Siempre Viva', 'Springfield', 12345),
+(2, 'Calle Falsa', 'Shelbyville', 54321),
+(3, 'Calle 123', 'Capital City', 67890),
+(4, 'Ruta Nacional 1', 'Metroville', 11223),
+(5, 'Boulevard de los Sueños', 'Dreamland', 33445),
+(6, 'Avenida de la Libertad', 'Freedom City', 55667),
+(7, 'Calle de la Paz', 'Harmony', 77889),
+(8, 'Calle del Sol', 'Sunnydale', 99000),
+(9, 'Avenida del Futuro', 'Futuroville', 10101),
+(10, 'Calle de la Amistad', 'Friendship Town', 12121),
+(11, 'AU Tte. Gral. Pablo Riccheri', 'Ezeiza', 81802);
+
+-- Insert into Aeropuerto
+INSERT INTO "Aeropuerto" (id_aeropuerto, nombre, id_direccion) VALUES
+(1, 'Aeropuerto Internacional Springfield', 1),
+(2, 'Aeropuerto Nacional Shelbyville', 2),
+(3, 'Aeropuerto Capital City', 3),
+(4, 'Aeropuerto Metroville', 4),
+(5, 'Aeropuerto Dreamland', 5),
+(6, 'Aeropuerto de la Libertad', 6),
+(7, 'Aeropuerto de la Paz', 7),
+(8, 'Aeropuerto del Sol', 8),
+(9, 'Aeropuerto Futuro', 9),
+(10, 'Aeropuerto de la Amistad', 10),
+(11, 'Aeropuerto de Ezeiza', 11);
+
+-- Insert into Linea_aerea
+INSERT INTO "Linea_aerea" (id_linea_aerea, nombre, correo, telefono, id_aeropuerto) VALUES
+(1, 'Aerolínea Springfield', 'contact@springfieldair.com', 1234567890, 1),
+(2, 'Aerolínea Shelby', 'info@shelbyair.com', 2345678901, 2),
+(3, 'Capital Airlines', 'support@capitalair.com', 3456789012, 3),
+(4, 'Metroville Airlines', 'info@metrovilleair.com', 4567890123, 4),
+(5, 'Dreamland Air', 'contact@dreamlandair.com', 5678901234, 5),
+(6, 'Liberty Airlines', 'info@libertyair.com', 6789012345, 6),
+(7, 'Paz Air', 'contact@pazair.com', 7890123456, 7),
+(8, 'Sol Airlines', 'info@solair.com', 8901234567, 8),
+(9, 'Futuro Air', 'contact@futuroair.com', 9012345678, 9),
+(10, 'Amistad Airlines', 'info@amistadair.com', 1023456789, 10),
+(11, 'Aerolineas Argentinas', 'info@aerolineas.com.ar', 1023456894, 11);
+
+-- Insert into Tipo_Mostrador
+INSERT INTO "Tipo_Mostrador" (id_tipo_mostrador, servicios, operacion, horario_atencion) VALUES
+(1, 'Check-in, Información', 1, '08:00:00'),
+(2, 'Check-in, Venta de Tickets', 2, '09:00:00'),
+(3, 'Información, Servicio al Cliente', 1, '07:00:00'),
+(4, 'Check-in, Equipaje', 3, '10:00:00'),
+(5, 'Check-in, Seguridad', 2, '11:00:00'),
+(6, 'Check-in, Soporte', 1, '12:00:00'),
+(7, 'Check-in, Venta', 3, '13:00:00'),
+(8, 'Información, Equipaje', 2, '14:00:00'),
+(9, 'Check-in, Atención', 1, '15:00:00'),
+(10, 'Check-in, Soporte', 2, '16:00:00');
+
+-- Insert into Mostrador
+INSERT INTO "Mostrador" (id_mostrador, ubicacion, id_linea_aerea, id_tipo_mostrador) VALUES
+(1, 'Terminal A', 1, 1),
+(2, 'Terminal B', 2, 2),
+(3, 'Terminal C', 3, 3),
+(4, 'Terminal D', 4, 4),
+(5, 'Terminal E', 5, 5),
+(6, 'Terminal F', 6, 6),
+(7, 'Terminal G', 7, 7),
+(8, 'Terminal H', 8, 8),
+(9, 'Terminal I', 9, 9),
+(10, 'Terminal J', 10, 10);
+
+-- Insert into Tipo_pista
+INSERT INTO "Tipo_pista" (id_tipo_pista, nombre, capacidad_operacion, categoria_uso) VALUES
+(1, 'Pista Principal', 100, 'Comercial'),
+(2, 'Pista Secundaria', 50, 'Comercial'),
+(3, 'Pista de Carga', 30, 'Carga'),
+(4, 'Pista de Emergencia', 20, 'Emergencia'),
+(5, 'Pista de Despegue', 80, 'Comercial'),
+(6, 'Pista de Aterrizaje', 75, 'Comercial'),
+(7, 'Pista de Entrenamiento', 10, 'Entrenamiento'),
+(8, 'Pista de Mantenimiento', 5, 'Mantenimiento'),
+(9, 'Pista de Prueba', 15, 'Prueba'),
+(10, 'Pista de Auxiliar', 25, 'Auxiliar');
+
+-- Insert into Pista
+INSERT INTO "Pista" (id_pista, nombre, id_aeropuerto, id_tipo_pista) VALUES
+(1, 'Pista 1', 1, 1),
+(2, 'Pista 2', 2, 2),
+(3, 'Pista 3', 3, 3),
+(4, 'Pista 4', 4, 4),
+(5, 'Pista 5', 5, 5),
+(6, 'Pista 6', 6, 6),
+(7, 'Pista 7', 7, 7),
+(8, 'Pista 8', 8, 8),
+(9, 'Pista 9', 9, 9),
+(10, 'Pista 10', 10, 10);
+
+-- Insert into Tipo_avion
+INSERT INTO "Tipo_avion" (id_tipo_avion, cantidad_asientos, modelo, capacidad_carga) VALUES
+(1, 150, 'Boeing 737', 2000),
+(2, 180, 'Airbus A320', 2500),
+(3, 200, 'Boeing 757', 3000),
+(4, 220, 'Airbus A330', 4000),
+(5, 250, 'Boeing 777', 5000),
+(6, 300, 'Airbus A350', 6000),
+(7, 350, 'Boeing 787', 7000),
+(8, 400, 'Airbus A380', 8000),
+(9, 450, 'Boeing 747', 9000),
+(10, 500, 'Airbus A220', 10000);
+
+-- Insert into Avion
+INSERT INTO "Avion" (id_avion, id_tipo_avion, id_linea_aerea) VALUES
+(1, 1, 1),
+(2, 2, 2),
+(3, 3, 3),
+(4, 4, 4),
+(5, 5, 5),
+(6, 6, 6),
+(7, 7, 7),
+(8, 8, 8),
+(9, 9, 9),
+(10, 10, 10);
+
+-- Insert into avion_pista
+INSERT INTO "avion_pista" (id_avion_pista, id_pista, id_avion) VALUES
+(1, 1, 1),
+(2, 2, 2),
+(3, 3, 3),
+(4, 4, 4),
+(5, 5, 5),
+(6, 6, 6),
+(7, 7, 7),
+(8, 8, 8),
+(9, 9, 9),
+(10, 10, 10);
+
+-- Insert into Vuelo
+INSERT INTO "Vuelo" (id_vuelo, id_avion) VALUES
+(1, 1),
+(2, 2),
+(3, 3),
+(4, 4),
+(5, 5),
+(6, 6),
+(7, 7),
+(8, 8),
+(9, 9),
+(10, 10);
+
+-- Insert into Tipo_vuelo
+INSERT INTO "Tipo_vuelo" (id_tipo_vuelo, categoria, rango, clase_vuelo, id_vuelo) VALUES
+(1, 1, 500, 'Económica', 1),
+(2, 2, 600, 'Ejecutiva', 2),
+(3, 1, 700, 'Primera', 3),
+(4, 2, 800, 'Económica', 4),
+(5, 1, 900, 'Ejecutiva', 5),
+(6, 2, 1000, 'Primera', 6),
+(7, 1, 1100, 'Económica', 7),
+(8, 2, 1200, 'Ejecutiva', 8),
+(9, 1, 1300, 'Primera', 9),
+(10, 2, 1400, 'Económica', 10);
+
+-- Insert into Ciudad_destino
+INSERT INTO "Ciudad_destino" (id_ciudad_destino, ciudad_destino, id_vuelo, fecha_llegada) VALUES
+(1, 'New York', 1, '2024-10-20'),
+(2, 'Los Angeles', 2, '2024-10-21'),
+(3, 'Chicago', 3, '2024-10-22'),
+(4, 'Houston', 4, '2024-10-23'),
+(5, 'Phoenix', 5, '2024-10-24'),
+(6, 'Philadelphia', 6, '2024-10-25'),
+(7, 'San Antonio', 7, '2024-10-26'),
+(8, 'San Diego', 8, '2024-10-27'),
+(9, 'Dallas', 9, '2024-10-28'),
+(10, 'San Jose', 10, '2024-10-29');
+
+-- Insert into Ciudad_salida
+INSERT INTO "Ciudad_salida" (id_ciudad_salida, ciudad_salida, id_vuelo, fecha_salida) VALUES
+(1, 'Miami', 1, '2024-10-20'),
+(2, 'San Francisco', 2, '2024-10-21'),
+(3, 'Atlanta', 3, '2024-10-22'),
+(4, 'Washington', 4, '2024-10-23'),
+(5, 'Boston', 5, '2024-10-24'),
+(6, 'Seattle', 6, '2024-10-25'),
+(7, 'Denver', 7, '2024-10-26'),
+(8, 'Orlando', 8, '2024-10-27'),
+(9, 'Baltimore', 9, '2024-10-28'),
+(10, 'Las Vegas', 10, '2024-10-29');
+
+-- Insert into Pasajero
+INSERT INTO "Pasajero" (id_pasajero, nombre, documento) VALUES
+(1, 'Juan Pérez', 12345678),
+(2, 'María García', 23456789),
+(3, 'Carlos López', 34567890),
+(4, 'Ana Martínez', 45678901),
+(5, 'Pedro Sánchez', 56789012),
+(6, 'Lucía Fernández', 67890123),
+(7, 'Diego Gómez', 78901234),
+(8, 'Laura Rodríguez', 89012345),
+(9, 'Javier Torres', 90123456),
+(10, 'Claudia Morales', 10123457);
+
+-- Insert into Reserva
+INSERT INTO "Reserva" (id_reserva, fecha, vencimiento, estado, id_vuelo, id_pasajero) VALUES
+(1, '2024-11-01', '2024-11-10', 'Confirmada', 1, 1),
+(2, '2024-10-02', '2024-10-11', 'Pendiente', 2, 2),
+(3, '2024-10-03', '2024-10-12', 'Cancelada', 3, 3),
+(4, '2024-10-04', '2024-10-13', 'Confirmada', 4, 4),
+(5, '2024-10-05', '2024-10-14', 'Pendiente', 5, 5),
+(6, '2024-10-06', '2024-10-15', 'Confirmada', 6, 6),
+(7, '2024-10-07', '2024-10-16', 'Cancelada', 7, 7),
+(8, '2024-10-08', '2024-10-17', 'Confirmada', 8, 8),
+(9, '2024-10-09', '2024-10-18', 'Pendiente', 9, 9),
+(10, '2024-10-10', '2024-10-19', 'Confirmada', 10, 10);
